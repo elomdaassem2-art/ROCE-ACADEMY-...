@@ -135,15 +135,19 @@ document.querySelectorAll('a').forEach(a => {
     a.rel = 'noopener';
   }
 });
+</script>
+<style>
+ <script>
 document.querySelectorAll('p,small,span,div,li').forEach(el => {
   const t = el.textContent;
-  if (t.length < 150 && !el.querySelector('a,input,select,textarea,button')
-      && /التواصل/.test(t) && /سوف|سيتم|تضاف|إضافت|قريب/.test(t)) {
-    el.style.display = 'none';
+  if (t.length < 150 && !el.querySelector('a,input,select,textarea,button')) {
+    if (/./التواصل/.test(t) && /سيتم|قريب/.test(t)) {
+      el.style.display = 'none';
+    }
   }
 });
 </script>
-<style>
+ 
 #ra-info{text-align:center;padding:32px 16px;background:#f7f0fb;color:#592b83} 
 #ra-info a{display:inline-block;margin:6px;padding:12px 20px;border-radius:30px;background:#25D366;color:#fff;text-decoration:none;font-weight:bold}
 #gallery img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block}
