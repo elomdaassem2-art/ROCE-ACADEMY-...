@@ -186,4 +186,21 @@ document.querySelectorAll('p,small,span,div,li').forEach(el => {
   close.onclick = () => lb.close();
 })();
 </script>
+<script>
+(() => {
+  const info = document.getElementById('ra-info');
+  const soon = [...document.querySelectorAll('body *:not(script)')].find(el =>
+    el.textContent.includes('وسيلة التواصل') &&
+    ![...el.children].some(c => c.textContent.includes('وسيلة التواصل')));
+  if (info && soon) soon.replaceWith(info);
+
+  document.querySelectorAll('a').forEach(a => {
+    if (a.textContent.includes('✆')) {
+      a.href = 'https://wa.me/201226629807';
+      a.target = '_blank';
+      a.rel = 'noopener';
+    }
+  });
+})();
+</script> 
 </body></html>
