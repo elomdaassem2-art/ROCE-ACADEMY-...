@@ -153,5 +153,37 @@ document.querySelectorAll('p,small,span,div,li').forEach(el => {
 #gallery img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block}
 #gallery :has(> a > img){display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 </style>
- 
+ <style>
+.gallery-grid{display:grid!important;columns:auto!important;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))!important;grid-auto-rows:auto!important;gap:10px!important}
+.gallery-item{margin:0!important;aspect-ratio:1;overflow:hidden;border-radius:16px;cursor:pointer;grid-area:auto!important;height:auto!important;min-height:0!important}
+.gallery-item img{width:100%!important;height:100%!important;object-fit:cover!important}
+#lb{position:fixed;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;border:0;padding:0;background:#000e}
+#lb img{position:absolute;inset:0;margin:auto;max-width:96%;max-height:80%}
+#lb button{position:absolute;bottom:4%;width:56px;height:56px;border:0;border-radius:50%;background:#fff;font-size:28px}
+</style>
+<dialog id="lb" dir="ltr">
+  <img alt="">
+  <button style="left:12%">‹</button>
+  <button style="left:calc(50% - 28px)">✕</button>
+  <button style="right:12%">›</button>
+</dialog>
+<script>
+(() => {
+  const imgs = [...document.querySelectorAll('.gallery-item img')];
+  const lb = document.getElementById('lb');
+  const big = lb.querySelector('img');
+  const [prev, close, next] = lb.querySelectorAll('button');
+  let i = 0;
+  const show = n => { i = (n + imgs.length) % imgs.length; big.src = imgs[i].src; };
+  imgs.forEach((img, n) => img.closest('.gallery-item').addEventListener('click', e => {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    show(n);
+    lb.showModal();
+  }, true));
+  prev.onclick = () => show(i - 1);
+  next.onclick = () => show(i + 1);
+  close.onclick = () => lb.close();
+})();
+</script>
 </body></html>
